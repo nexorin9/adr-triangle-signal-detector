@@ -1,0 +1,247 @@
+{
+  "$schema": "./custom-rules-schema.json",
+  "name": "ADR 三角信号检测 - 自定义规则示例",
+  "version": "1.0.0",
+  "description": "本文件展示如何自定义药品可疑度规则、检验异常阈值和护理体征规则。复制本文件为 custom-rules.json 并修改相应字段即可生效。",
+
+  "triangleConfig": {
+    "timeWindowHours": 72,
+    "minTriangleSides": 2
+  },
+
+  "medicationRules": {
+    "description": "自定义药品可疑度规则（Naranjo 简化评分 + 药品分类权重）",
+    "categoryWeights": {
+      "antibiotic": 2.5,
+      "chineseMedicineInjection": 3.0,
+      "antineoplastic": 3.5,
+      "ppi": 1.0,
+      "nsaid": 2.0,
+      "antiviral": 2.0,
+      "contrast": 2.5,
+      "immunosuppressant": 2.5,
+      "anticoagulant": 2.0
+    },
+    "routeWeights": {
+      "静脉滴注": 2.5,
+      "静脉注射": 2.5,
+      "肌注": 2.0,
+      "皮下注射": 1.5,
+      "吸入": 1.5,
+      "口服": 1.0,
+      "外用": 0.5
+    },
+    "highRiskDrugs": {
+      "antibiotic": [
+        "头孢哌酮舒巴坦",
+        "替考拉宁",
+        "达托霉素",
+        "利福平",
+        "利福昔明"
+      ],
+      "antineoplastic": [
+        "卡铂",
+        "奥沙利铂",
+        "多西他赛",
+        "伊马替尼",
+        "舒尼替尼"
+      ],
+      "immunosuppressant": [
+        "环孢素",
+        "他克莫司",
+        "霉酚酸酯",
+        "硫唑嘌呤",
+        "甲氨蝶呤"
+      ],
+      "anticoagulant": [
+        "华法林",
+        "利伐沙班",
+        "达比加群",
+        "阿哌沙班",
+        "依诺肝素"
+      ]
+    }
+  },
+
+  "labRules": {
+    "description": "自定义检验异常阈值规则",
+    "customThresholds": [
+      {
+        "id": "lab-alt-custom",
+        "testName": "ALT",
+        "testCode": "ALT",
+        "operator": ">",
+        "value": 80,
+        "weight": 2.0,
+        "description": "ALT 超过 80 U/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-ast-custom",
+        "testName": "AST",
+        "testCode": "AST",
+        "operator": ">",
+        "value": 70,
+        "weight": 2.0,
+        "description": "AST 超过 70 U/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-plt-custom",
+        "testName": "PLT",
+        "testCode": "PLT",
+        "operator": "<",
+        "value": 150,
+        "weight": 2.5,
+        "description": "血小板低于 150×10⁹/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-wbc-custom",
+        "testName": "WBC",
+        "testCode": "WBC",
+        "operator": "<",
+        "value": 4.0,
+        "weight": 2.0,
+        "description": "白细胞低于 4.0×10⁹/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-cr-custom",
+        "testName": "Cr",
+        "testCode": "Cr",
+        "operator": ">",
+        "value": 110,
+        "weight": 2.0,
+        "description": "肌酐超过 110 μmol/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-k-custom",
+        "testName": "K",
+        "testCode": "K",
+        "operator": "<",
+        "value": 3.5,
+        "weight": 2.0,
+        "description": "血钾低于 3.5 mmol/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-na-custom",
+        "testName": "Na",
+        "testCode": "Na",
+        "operator": "<",
+        "value": 135,
+        "weight": 1.5,
+        "description": "血钠低于 135 mmol/L（自定义敏感阈值）"
+      },
+      {
+        "id": "lab-ck-custom",
+        "testName": "CK",
+        "testCode": "CK",
+        "operator": ">",
+        "value": 200,
+        "weight": 2.0,
+        "description": "肌酸激酶超过 200 U/L（自定义敏感阈值）"
+      }
+    ],
+    "overrideBuiltin": true,
+    "builtinOverrideExamples": [
+      {
+        "ruleId": "lab-alt-high",
+        "newValue": 100,
+        "newWeight": 2.0,
+        "reason": "将 ALT 阈值从 120 调整为 100，更敏感"
+      }
+    ]
+  },
+
+  "nursingRules": {
+    "description": "自定义护理体征规则",
+    "vitalSignRules": [
+      {
+        "id": "nursing-temp-sensitive",
+        "name": "体温偏高预警",
+        "type": "vital_sign",
+        "condition": { "temperature": { "operator": ">", "value": 37.5 } },
+        "weight": 1.0,
+        "description": "体温超过 37.5℃（自定义敏感阈值）"
+      },
+      {
+        "id": "nursing-bp-sensitive",
+        "name": "血压偏低预警",
+        "type": "vital_sign",
+        "condition": { "bloodPressureSystolic": { "operator": "<", "value": 100 } },
+        "weight": 1.5,
+        "description": "收缩压低于 100 mmHg（自定义敏感阈值）"
+      },
+      {
+        "id": "nursing-hr-sensitive",
+        "name": "心率偏快预警",
+        "type": "vital_sign",
+        "condition": { "heartRate": { "operator": ">", "value": 90 } },
+        "weight": 1.0,
+        "description": "心率超过 90 次/分（自定义敏感阈值）"
+      }
+    ],
+    "symptomRules": [
+      {
+        "id": "nursing-symptom-custom-1",
+        "name": "皮疹预警",
+        "type": "symptom",
+        "condition": { "keywords": ["皮疹", "皮肤瘙痒", "红斑", "风团", "荨麻疹", "斑丘疹"] },
+        "weight": 3.0,
+        "description": "出现皮疹相关症状（过敏反应常见表现）"
+      },
+      {
+        "id": "nursing-symptom-custom-2",
+        "name": "消化道症状",
+        "type": "symptom",
+        "condition": { "keywords": ["恶心", "呕吐", "腹泻", "腹胀", "胃部不适", "食欲下降"] },
+        "weight": 1.5,
+        "description": "出现消化道症状（药物胃肠道反应）"
+      },
+      {
+        "id": "nursing-symptom-custom-3",
+        "name": "神经系统症状",
+        "type": "symptom",
+        "condition": { "keywords": ["头晕", "头痛", "眩晕", "四肢麻木", "感觉异常", "嗜睡"] },
+        "weight": 2.0,
+        "description": "出现神经系统症状（可能与神经毒性药物相关）"
+      },
+      {
+        "id": "nursing-symptom-custom-4",
+        "name": "过敏性休克前兆",
+        "type": "symptom",
+        "condition": { "keywords": ["面色苍白", "大汗淋漓", "口唇发绀", "四肢湿冷", "脉搏细弱", "意识模糊", "呼吸困难"] },
+        "weight": 5.0,
+        "description": "过敏性休克前兆表现，需立即抢救"
+      }
+    ],
+    "skinRules": [
+      {
+        "id": "nursing-skin-custom-1",
+        "name": "皮肤黏膜异常",
+        "type": "skin_finding",
+        "condition": { "keywords": ["皮疹", "瘙痒", "红肿", "水疱", "脱屑", "黏膜溃疡", "口腔溃疡"] },
+        "weight": 2.5,
+        "description": "皮肤或黏膜出现异常表现"
+      },
+      {
+        "id": "nursing-skin-custom-2",
+        "name": "出血倾向",
+        "type": "skin_finding",
+        "condition": { "keywords": ["瘀点", "瘀斑", "皮下出血", "牙龈出血", "鼻出血", "黑便"] },
+        "weight": 3.0,
+        "description": "出现出血倾向（警惕抗凝药物或骨髓抑制）"
+      }
+    ]
+  },
+
+  "comments": {
+    "triangleConfig": "三角检测基础配置",
+    "medicationRules": "药品规则说明：categoryWeights 为药品分类权重（0-5），数值越高该类药品触发 ADR 可疑度越高；routeWeights 为给药途径权重；highRiskDrugs 可添加额外的具体药品名称",
+    "labRules": "检验规则说明：operator 支持 >, <, >=, <=, range；weight 为触发权重（0-5），分数越高表示该异常越严重；overrideBuiltin=true 表示自定义规则会覆盖内置规则",
+    "nursingRules": "护理规则说明：vital_sign 类型使用数值条件（operator + value）；symptom 和 skin_finding 类型使用关键词匹配（keywords 数组）；weight 为触发权重（0-5）"
+  },
+
+  "usage": {
+    "step1": "复制本文件为 custom-rules.json",
+    "step2": "修改相应规则阈值和权重",
+    "step3": "使用 --config config/custom-rules.json 应用自定义规则"
+  }
+}

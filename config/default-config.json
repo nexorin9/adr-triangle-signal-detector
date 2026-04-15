@@ -1,0 +1,33 @@
+{
+  "$schema": "./config-schema.json",
+  "name": "ADR Triangle Signal Detector - 默认配置",
+  "version": "1.0.0",
+  "description": "药品不良反应三角信号预警系统默认配置",
+
+  "triangle": {
+    "timeWindowHours": 72,
+    "minTriangleSides": 2
+  },
+
+  "thresholds": {
+    "medication": 4,
+    "lab": 1,
+    "nursing": 1
+  },
+
+  "severityThresholds": {
+    "low": 0,
+    "medium": 5,
+    "high": 8,
+    "critical": 12
+  },
+
+  "comments": {
+    "timeWindowHours": "时间窗口（小时）：在药品给药后多长时间内检测ADR信号，默认72小时（3天）",
+    "minTriangleSides": "最小三角边数：触发ADR信号所需的最少条件数（药品+检验 或 药品+护理 或 全部三角）",
+    "medicationThreshold": "药品可疑度阈值：Naranjo简化评分达到此分数才认为药品可疑",
+    "labThreshold": "检验异常阈值：检验异常权重和达到此分数才认为有检验异常",
+    "nursingThreshold": "护理体征阈值：护理体征权重和达到此分数才认为有护理体征",
+    "severityThresholds": "严重度阈值：综合评分达到对应分数则判定为相应严重度等级"
+  }
+}

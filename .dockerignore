@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime data
+data/
+output/
+tmp/
+temp/
+
+# Test coverage
+coverage/
+
+# Git
+.git/
+.gitignore
+
+# Development files
+*.md
+!README.md
+tests/
+*.test.ts
+*.spec.ts
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+Jenkinsfile
+
+# Docker
+Dockerfile
+docker-entrypoint.sh
+.dockerignore
+
+# Environment
+.env
+.env.*
+*.env
+
+# Cache
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.typescriptcache/
+
+# Misc
+*.bak
+*.tmp
+*.temp
+score.json
+*.lock
+package-lock.json

@@ -1,0 +1,40 @@
+{
+  "name": "adr-triangle-signal-detector",
+  "version": "1.0.0",
+  "description": "药品不良反应三角信号预警系统 — 将处方信号+检验异常值+护理评估记录三角关联，在药物不良反应被正式记录前发现潜在信号",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "adr-detect": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli/index.js",
+    "dev": "tsx src/cli/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "adr",
+    "drug-safety",
+    "pharmacovigilance",
+    "signal-detection",
+    "hospital"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "exceljs": "^4.4.0",
+    "papaparse": "^5.4.1",
+    "difflib": "^0.2.4"
+  },
+  "devDependencies": {
+    "@types/difflib": "^0.2.7",
+    "@types/node": "^20.11.0",
+    "@types/papaparse": "^5.3.14",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0",
+    "vitest": "^1.2.0"
+  }
+}
